@@ -1,0 +1,364 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Paola, tengo una invitación para ti</title>
+<meta name="theme-color" content="#4a1424">
+<meta property="og:title" content="Para Paola, de parte de Angel">
+<meta property="og:description" content="Tengo una invitación para ti. Ábrela cuando quieras.">
+<style>
+:root{
+  --noche:#3a0f1e;
+  --vino:#5a1e2e;
+  --vino-claro:#7a2a40;
+  --rosa:#f4a9bb;
+  --rosa-fuerte:#ff6f91;
+  --bruma:#fff1f3;
+  --luz:#ffd98a;
+  --pino:#1c4a3a;
+  --serif:Georgia,"Times New Roman",serif;
+  --sans:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%}
+body{
+  background:var(--noche);
+  background-image:linear-gradient(180deg,#3a0f1e 0%,#5a1e2e 55%,#3d1a30 100%);
+  background-attachment:fixed;
+  color:var(--bruma);
+  font-family:var(--sans);
+  font-size:17px;
+  line-height:1.6;
+  min-height:100vh;
+  overflow-x:hidden;
+}
+button{font:inherit;cursor:pointer;border:0;color:inherit;background:none;-webkit-tap-highlight-color:transparent}
+button:focus-visible{outline:3px solid var(--luz);outline-offset:3px}
+
+/* ---------- Capa de corazones ---------- */
+.lluvia{position:fixed;inset:0;pointer-events:none;z-index:1;overflow:hidden}
+.lluvia i{
+  position:absolute;top:-30px;font-style:normal;line-height:1;
+  animation:caer linear infinite;
+}
+@keyframes caer{
+  0%{transform:translate3d(0,0,0) rotate(0deg)}
+  50%{transform:translate3d(16px,55vh,0) rotate(18deg)}
+  100%{transform:translate3d(-10px,108vh,0) rotate(-14deg)}
+}
+.sube{position:absolute;inset:0;overflow:hidden;pointer-events:none}
+.sube i{
+  position:absolute;bottom:-40px;font-style:normal;line-height:1;opacity:0;
+  animation:subir linear infinite;
+}
+@keyframes subir{
+  0%{transform:translate3d(0,0,0) scale(.7);opacity:0}
+  15%{opacity:.85}
+  100%{transform:translate3d(14px,-105vh,0) scale(1.1);opacity:0}
+}
+
+/* ---------- Portada ---------- */
+#portada{
+  position:fixed;inset:0;z-index:10;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  gap:24px;padding:24px;text-align:center;
+  background:radial-gradient(circle at 50% 38%,#8a2f4a 0%,#4a1424 62%,#2f0b17 100%);
+  transition:opacity .7s ease,visibility .7s;
+}
+#portada.fuera{opacity:0;visibility:hidden}
+#portada>*:not(.sube){position:relative;z-index:2}
+
+.sobre{
+  width:min(310px,84vw);
+  background:var(--bruma);
+  color:var(--vino);
+  border-radius:18px;
+  padding:30px 20px 28px;
+  box-shadow:0 10px 0 #2a0a14,0 0 0 6px var(--rosa);
+}
+.sobre .grande{display:block;font-size:84px;line-height:1;color:var(--rosa-fuerte);animation:latido 1.4s ease-in-out infinite;text-shadow:0 5px 0 #c9406a}
+.sobre h1{font-family:var(--serif);font-weight:normal;font-size:34px;line-height:1.1;margin-top:10px}
+.sobre p{margin-top:8px;font-size:17px;font-family:var(--serif);font-style:italic}
+.sobre .mini{display:block;margin-top:12px;font-size:20px;letter-spacing:6px;color:var(--rosa-fuerte)}
+
+#abrir{
+  background:linear-gradient(180deg,#ffe29e,#ffc863);
+  color:#4a2a05;font-weight:700;font-size:20px;
+  padding:17px 36px;border-radius:44px;min-height:58px;
+  box-shadow:0 5px 0 #b8832a;
+  animation:pulso 2s ease-in-out infinite;
+}
+#abrir:active{transform:translateY(4px);box-shadow:0 1px 0 #b8832a}
+.aviso{font-size:15px;color:var(--rosa);max-width:280px}
+@keyframes latido{0%,100%{transform:scale(1)}15%{transform:scale(1.16)}30%{transform:scale(1)}45%{transform:scale(1.1)}}
+@keyframes pulso{0%,100%{transform:scale(1)}50%{transform:scale(1.05)}}
+
+/* ---------- Invitación ---------- */
+#invitacion{display:none;position:relative;z-index:2;padding:30px 20px 100px;max-width:560px;margin:0 auto}
+#invitacion.visible{display:block}
+#invitacion.visible>*{animation:entra .7s ease both}
+#invitacion.visible>*:nth-child(2){animation-delay:.15s}
+#invitacion.visible>*:nth-child(3){animation-delay:.3s}
+#invitacion.visible>*:nth-child(4){animation-delay:.45s}
+@keyframes entra{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+
+.encabezado{text-align:center;margin-bottom:22px}
+.encabezado .par{font-family:var(--serif);font-size:24px;color:var(--luz)}
+.encabezado .par b{color:var(--rosa-fuerte);font-weight:normal;padding:0 6px}
+
+.foto{
+  position:relative;
+  background:var(--bruma);
+  padding:12px 12px 16px;
+  border-radius:8px;
+  transform:rotate(-2deg);
+  box-shadow:0 10px 0 rgba(0,0,0,.28);
+}
+.foto img{display:block;width:100%;height:auto;border-radius:4px;background:var(--vino-claro)}
+.foto figcaption{color:var(--vino);font-family:var(--serif);font-style:italic;text-align:center;margin-top:12px;font-size:18px}
+.foto .c1,.foto .c2{position:absolute;line-height:1;color:var(--rosa-fuerte);text-shadow:0 3px 0 #b8325a}
+.foto .c1{font-size:46px;top:-24px;right:-10px;transform:rotate(14deg);animation:latido 1.6s ease-in-out infinite}
+.foto .c2{font-size:30px;bottom:-16px;left:-8px;transform:rotate(-14deg);animation:latido 1.6s ease-in-out .5s infinite}
+
+.divisor{text-align:center;color:var(--rosa-fuerte);letter-spacing:10px;font-size:18px;margin:34px 0 4px}
+
+h2{font-family:var(--serif);font-weight:normal;font-size:35px;line-height:1.15;margin:10px 0 16px;color:var(--luz);text-align:center}
+.texto p{margin-bottom:15px;max-width:34em}
+.texto .suave{
+  color:var(--bruma);
+  background:rgba(255,111,145,.16);
+  border-left:4px solid var(--rosa-fuerte);
+  padding:12px 14px;border-radius:0 12px 12px 0;
+}
+
+.elige{font-family:var(--serif);font-size:24px;margin:32px 0 14px;text-align:center}
+.lugares{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.lugar{
+  position:relative;
+  background:var(--vino-claro);
+  border:3px solid transparent;
+  border-radius:18px;
+  padding:18px 8px;
+  text-align:center;
+  min-height:112px;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;
+  box-shadow:0 5px 0 rgba(0,0,0,.25);
+}
+.lugar b{font-family:var(--serif);font-weight:normal;font-size:21px;line-height:1.15}
+.lugar span{font-size:36px;line-height:1}
+.lugar[aria-pressed="true"]{border-color:var(--luz);background:#9b3350}
+.lugar[aria-pressed="true"]::after{
+  content:"♥";position:absolute;top:-12px;right:-6px;font-size:28px;color:var(--rosa-fuerte);
+  text-shadow:0 2px 0 #fff1f3,0 -2px 0 #fff1f3,2px 0 0 #fff1f3,-2px 0 0 #fff1f3;
+}
+
+.acciones{display:flex;flex-direction:column;gap:14px;margin-top:26px}
+.si{
+  background:linear-gradient(180deg,#ff8aa6,#ff5c86);
+  color:#fff;font-weight:700;font-size:20px;
+  padding:17px;border-radius:44px;min-height:58px;box-shadow:0 5px 0 #b8325a;
+}
+.si:active{transform:translateY(4px);box-shadow:0 1px 0 #b8325a}
+.pensar{border:2px solid var(--rosa);color:var(--rosa);padding:13px;border-radius:44px;min-height:50px}
+#nota{min-height:26px;margin-top:14px;text-align:center;font-size:16px;color:var(--luz)}
+
+.firma{margin-top:40px;text-align:center;font-family:var(--serif);font-style:italic;font-size:21px}
+.firma b{display:block;font-style:normal;font-weight:normal;font-size:30px;color:var(--luz);margin-top:6px;line-height:1.2}
+.firma .fin{display:block;margin-top:14px;font-style:normal;font-size:30px;color:var(--rosa-fuerte);letter-spacing:8px}
+
+/* Música */
+#musica{
+  position:fixed;right:14px;bottom:14px;z-index:5;display:none;
+  background:var(--bruma);color:var(--vino);font-weight:700;
+  padding:11px 16px;border-radius:30px;font-size:15px;min-height:46px;
+  box-shadow:0 4px 0 rgba(0,0,0,.35);
+}
+#musica.visible{display:block}
+
+/* Explosión de corazones al decir que sí */
+.estalla{position:fixed;left:50%;top:60%;z-index:20;pointer-events:none;font-style:normal;line-height:1;animation:vuela 1.4s ease-out forwards}
+@keyframes vuela{to{transform:translate3d(var(--x),var(--y),0) scale(1.4);opacity:0}}
+
+@media (prefers-reduced-motion:reduce){
+  .lluvia,.sube{display:none}
+  .sobre .grande,#abrir,.foto .c1,.foto .c2{animation:none}
+  #invitacion.visible>*{animation:none}
+}
+@media (max-width:340px){
+  h2{font-size:29px}
+  .lugares{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+
+<!-- Portada -->
+<section id="portada">
+  <div class="sube" id="sube" aria-hidden="true"></div>
+  <div class="sobre">
+    <span class="grande" aria-hidden="true">♥</span>
+    <h1>Para Paola</h1>
+    <p>De parte de Angel</p>
+    <span class="mini" aria-hidden="true">♥ ♥ ♥</span>
+  </div>
+  <button id="abrir" type="button">Abrir invitación ♥</button>
+  <p class="aviso">Sube el volumen de tu celular, tiene música.</p>
+</section>
+
+<div class="lluvia" id="lluvia" aria-hidden="true"></div>
+
+<!-- Invitación -->
+<main id="invitacion">
+  <div class="encabezado">
+    <p class="par">Angel <b>♥</b> Paola</p>
+  </div>
+
+  <figure class="foto">
+    <span class="c1" aria-hidden="true">♥</span>
+    <span class="c2" aria-hidden="true">♥</span>
+    <img src="foto.jpg" alt="Paola y Angel juntos en un parque, haciendo el signo de paz" width="900" height="506" decoding="async">
+    <figcaption>Nuestra foto ♥</figcaption>
+  </figure>
+
+  <div>
+    <p class="divisor" aria-hidden="true">♥ ♥ ♥</p>
+    <h2>Paola, ¿salimos un ratito?</h2>
+
+    <div class="texto">
+      <p>Sé que te hice enojar varias veces y te pido perdón. También sé que me dijiste que no quieres nada, y lo respeto.</p>
+      <p>Estos días no pudimos salir por tantas situaciones, prometi que me recuperaria rapido para salir contigo para ser felices como lo eramos antes, Ya me siento mejor, y cada vez que veo esta foto me acuerdo de lo bien que la pasábamos.</p>
+      <p class="suave">Te extraño. Me gustaría pasear contigo como antes, sin ninguna presión.</p>
+    </div>
+  </div>
+
+  <div>
+    <p class="elige">¿Adónde te gustaría ir?</p>
+    <div class="lugares" role="group" aria-label="Elige el lugar">
+      <button type="button" class="lugar" data-lugar="Navilandia" aria-pressed="false"><span aria-hidden="true">🎄</span><b>Navilandia</b></button>
+      <button type="button" class="lugar" data-lugar="la feria navideña" aria-pressed="false"><span aria-hidden="true">🎁</span><b>La feria navideña</b></button>
+    </div>
+
+    <div class="acciones">
+      <button type="button" class="si" id="si">Sí, vamos ♥</button>
+      
+    </div>
+    <p id="nota" role="status" aria-live="polite"></p>
+
+    <p class="firma">Con todo mi cariño,<b>Angel, tu ángel de la guarda</b><span class="fin" aria-hidden="true">♥ ♥ ♥</span></p>
+  </div>
+</main>
+
+<button id="musica" type="button" aria-pressed="true">♪ Pausar música</button>
+
+<audio id="audio" src="cancion.mp3" preload="none" loop></audio>
+
+<script>
+(function(){
+  // Número de Angel con código de país, solo dígitos (Bolivia = 591). Ejemplo: "59171234567".
+  // Si lo dejas vacío, WhatsApp le deja elegir el chat.
+  var TELEFONO_ANGEL = "";
+
+  var COLORES = ["#ff6f91","#f4a9bb","#ff4d79","#ffd98a","#ffffff"];
+  var $ = function(id){ return document.getElementById(id); };
+  var audio = $("audio"), portada = $("portada"), inv = $("invitacion"),
+      musica = $("musica"), nota = $("nota");
+  var lugar = "";
+
+  function azar(a,b){ return a + Math.random()*(b-a); }
+
+  function corazones(contenedor, n){
+    var html = "";
+    for (var i = 0; i < n; i++){
+      var dur = Math.round(azar(8,15));
+      html += '<i style="left:'+Math.round(azar(0,96))+'%;font-size:'+Math.round(azar(14,32))+
+              'px;color:'+COLORES[i % COLORES.length]+';animation-duration:'+dur+
+              's;animation-delay:'+(-Math.round(azar(0,dur)))+'s">♥</i>';
+    }
+    contenedor.innerHTML = html;
+  }
+
+  corazones($("sube"), 14);
+
+  function sonar(){
+    try{
+      audio.volume = 0.7;
+      var p = audio.play();
+      if (p && p.catch){ p.catch(function(){
+        musica.textContent = "♪ Activar música";
+        musica.setAttribute("aria-pressed","false");
+      }); }
+    }catch(e){}
+  }
+
+  $("abrir").addEventListener("click", function(){
+    sonar(); // dentro del toque, para que el celular lo permita
+    portada.classList.add("fuera");
+    inv.classList.add("visible");
+    musica.classList.add("visible");
+    corazones($("lluvia"), 16);
+    window.scrollTo(0,0);
+    setTimeout(function(){ portada.style.display = "none"; }, 750);
+  });
+
+  musica.addEventListener("click", function(){
+    if (audio.paused){
+      sonar();
+      musica.textContent = "♪ Pausar música";
+      musica.setAttribute("aria-pressed","true");
+    } else {
+      audio.pause();
+      musica.textContent = "♪ Activar música";
+      musica.setAttribute("aria-pressed","false");
+    }
+  });
+
+  var botones = document.querySelectorAll(".lugar");
+  Array.prototype.forEach.call(botones, function(b){
+    b.addEventListener("click", function(){
+      Array.prototype.forEach.call(botones, function(x){ x.setAttribute("aria-pressed","false"); });
+      b.setAttribute("aria-pressed","true");
+      lugar = b.getAttribute("data-lugar");
+      nota.textContent = "";
+    });
+  });
+
+  function estallar(){
+    var frag = document.createDocumentFragment();
+    for (var i = 0; i < 14; i++){
+      var e = document.createElement("i");
+      e.className = "estalla";
+      e.textContent = "♥";
+      e.style.color = COLORES[i % COLORES.length];
+      e.style.fontSize = Math.round(azar(20,38)) + "px";
+      e.style.setProperty("--x", Math.round(azar(-150,150)) + "px");
+      e.style.setProperty("--y", Math.round(azar(-300,-80)) + "px");
+      frag.appendChild(e);
+    }
+    document.body.appendChild(frag);
+    setTimeout(function(){
+      var l = document.querySelectorAll(".estalla");
+      for (var j = 0; j < l.length; j++) l[j].parentNode.removeChild(l[j]);
+    }, 1500);
+  }
+
+  function enviar(texto){
+    var base = TELEFONO_ANGEL ? "https://wa.me/"+TELEFONO_ANGEL : "https://wa.me/";
+    window.location.href = base + "?text=" + encodeURIComponent(texto);
+  }
+
+  $("si").addEventListener("click", function(){
+    if (!lugar){ nota.textContent = "Elige primero adónde te gustaría ir ♥"; return; }
+    estallar();
+    setTimeout(function(){
+      enviar("Hola Angel ♥ Vi tu invitación y sí quiero ir a " + lugar + " contigo.");
+    }, 900);
+  });
+
+  $("pensar").addEventListener("click", function(){
+    enviar("Hola Angel, vi tu invitación. Déjame pensarlo y te aviso.");
+  });
+})();
+</script>
+</body>
+</html>
